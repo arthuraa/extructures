@@ -513,7 +513,7 @@ Definition fperm_on X : {fset {fperm T}} :=
   fset (pmap (obind (insub : ffun _ -> option {fperm T}) \o insub)
           (enum_fmap X X)).
 
-Lemma in_fperm_on X s : finsupp s `<=` X = (s \in fperm_on X).
+Lemma in_fperm_on X s : (finsupp s `<=` X) = (s \in fperm_on X).
 Proof.
 rewrite /fperm_on in_fset mem_pmap; apply/idP/mapP.
   move=> finsupp_s; exists (val (val s)); last by rewrite /= !valK /= valK.
