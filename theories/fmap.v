@@ -311,7 +311,7 @@ move/(_ s2 k1): in_seq; rewrite inE {}s1_s2 /= => /esym/(allP lb2)/Ord.ltW /=.
 by rewrite Ord.ltNge => ->.
 Qed.
 
-Lemma mem_domm m k : k \in domm m = m k.
+Lemma mem_domm m k : (k \in domm m) = m k.
 Proof.
 rewrite inE /domm /= in_fset.
 case: m => [s Ps] /=; rewrite /getm /=.

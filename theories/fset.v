@@ -222,10 +222,10 @@ Proof. by apply/eq_fset=> x; rewrite in_fset. Qed.
 Lemma fset1E x : fset1 x = fset [:: x].
 Proof. by apply/eq_fset=> x'; rewrite in_fset. Qed.
 
-Lemma in_fset0 x : x \in fset0 = false.
+Lemma in_fset0 x : (x \in fset0) = false.
 Proof. by []. Qed.
 
-Lemma in_fset1 x y : x \in fset1 y = (x == y).
+Lemma in_fset1 x y : (x \in fset1 y) = (x == y).
 Proof. by rewrite /= inE. Qed.
 
 Lemma fset1P x y : reflect (x = y) (x \in fset1 y).
@@ -239,7 +239,7 @@ Qed.
 Lemma in_fsetU x s1 s2 : (x \in s1 `|` s2) = (x \in s1) || (x \in s2).
 Proof. by rewrite /fsetU in_fset mem_cat. Qed.
 
-Lemma in_fset1U x y s : x \in y |` s = (x == y) || (x \in s).
+Lemma in_fset1U x y s : (x \in y |` s) = (x == y) || (x \in s).
 Proof. by rewrite in_fsetU in_fset1. Qed.
 
 Lemma fset_cat xs ys : fset (xs ++ ys) = fset xs `|` fset ys.
@@ -248,7 +248,7 @@ Proof. by apply/eq_fset=> x; rewrite in_fsetU !in_fset mem_cat. Qed.
 Lemma all_fsetU P s1 s2 : all P (s1 `|` s2) = all P s1 && all P s2.
 Proof. by rewrite /fsetU all_fset all_cat. Qed.
 
-Lemma in_fset2 x y z : x \in [fset y; z] = (x == y) || (x == z).
+Lemma in_fset2 x y z : (x \in [fset y; z]) = (x == y) || (x == z).
 Proof. by rewrite !in_fset1U in_fset0 orbF. Qed.
 
 Lemma fset21 x y : x \in [fset x; y].
@@ -355,7 +355,7 @@ Lemma fsubsetUr s1 s2 : s2 `<=` s1 `|` s2.
 Proof. by rewrite fsetUC fsubsetUl. Qed.
 
 Lemma fsubU1set x s1 s2 :
-  x |` s1 `<=` s2 = (x \in s2) && (s1 `<=` s2).
+  (x |` s1 `<=` s2) = (x \in s2) && (s1 `<=` s2).
 Proof.
 apply/(sameP idP)/(iffP idP).
   case/andP=> [hx /fsubsetP hs1]; apply/fsubsetP=> x'.
@@ -366,7 +366,7 @@ by apply/fsubsetP=> x' hx'; apply: h; rewrite in_fset1U hx' orbT.
 Qed.
 
 Lemma fsubUset s1 s2 s3 :
-  s1 `|` s2 `<=` s3 = (s1 `<=` s3) && (s2 `<=` s3).
+  (s1 `|` s2 `<=` s3) = (s1 `<=` s3) && (s2 `<=` s3).
 Proof.
 apply/(sameP idP)/(iffP idP).
   case/andP=> [/fsubsetP hs1 /fsubsetP hs2]; apply/fsubsetP=> x.
@@ -398,7 +398,7 @@ Proof.
 by move=> P1 P2; rewrite (fsubset_trans (fsetSU _ P1)) // fsetUS.
 Qed.
 
-Lemma fsub1set x s1 : fset1 x `<=` s1 = (x \in s1).
+Lemma fsub1set x s1 : (fset1 x `<=` s1) = (x \in s1).
 Proof.
 apply/(sameP fsubsetP)/(iffP idP); last by [apply; rewrite in_fset1].
 by move=> x_in x' /fset1P ->.
@@ -461,7 +461,7 @@ Lemma fsubsetIr s1 s2 : s1 `&` s2 `<=` s2.
 Proof. by apply/fsubsetP=> x /fsetIP []. Qed.
 
 Lemma fsubsetI s1 s2 s3 :
-  s1 `<=` s2 `&` s3 = (s1 `<=` s2) && (s1 `<=` s3).
+  (s1 `<=` s2 `&` s3) = (s1 `<=` s2) && (s1 `<=` s3).
 Proof.
 apply/(sameP idP)/(iffP idP).
   move=> /andP [/fsubsetP h2 /fsubsetP h3]; apply/fsubsetP=> x hx.
@@ -539,14 +539,14 @@ Proof. by rewrite /fdisjoint fset0I. Qed.
 Lemma fdisjoints0 s : s `#` fset0.
 Proof. by rewrite fdisjoint_sym fdisjoint0s. Qed.
 
-Lemma fdisjoints1 s x : s `#` fset1 x = (x \notin s).
+Lemma fdisjoints1 s x : (s `#` fset1 x) = (x \notin s).
 Proof.
 apply/fdisjointP; have [ins|nins] /= := boolP (x \in s).
   by move/(_ _ ins)/fset1P.
 by move=> x' ins'; apply: contra nins=> /fset1P <-.
 Qed.
 
-Lemma fdisjoint1s s x : fset1 x `#` s = (x \notin s).
+Lemma fdisjoint1s s x : (fset1 x `#` s) = (x \notin s).
 Proof. by rewrite fdisjoint_sym fdisjoints1. Qed.
 
 Lemma in_fsetD x s1 s2 : (x \in s1 `\` s2) = (x \notin s2) && (x \in s1).
@@ -561,7 +561,7 @@ Proof. rewrite in_fsetD andbC; exact: andP. Qed.
 Lemma fsetD1P x s y : reflect (x != y /\ x \in s) (x \in s `\ y).
 Proof. rewrite in_fsetD1; exact/andP. Qed.
 
-Lemma fsubDset s1 s2 s3 : s1 `\` s2 `<=` s3 = (s1 `<=` s2 `|` s3).
+Lemma fsubDset s1 s2 s3 : (s1 `\` s2 `<=` s3) = (s1 `<=` s2 `|` s3).
 Proof.
 apply/fsubsetP/fsubsetP=> [h x in1|h x ];
 move/(_ x): h; rewrite in_fsetD in_fsetU.
@@ -569,7 +569,7 @@ move/(_ x): h; rewrite in_fsetD in_fsetU.
 by move=> h /andP [nin2 in1]; move: nin2; apply: implyP; rewrite implyNb; auto.
 Qed.
 
-Lemma fsubD1set s1 x s2 : s1 `\ x `<=` s2 = (s1 `<=` x |` s2).
+Lemma fsubD1set s1 x s2 : (s1 `\ x `<=` s2) = (s1 `<=` x |` s2).
 Proof.
 by apply/fsubsetP/fsubsetP=> h x';
 move/(_ x'): h; rewrite in_fsetD1 in_fset1U; case: eqP.
@@ -768,10 +768,10 @@ Qed.
 Lemma fsub0set s : fset0 `<=` s.
 Proof. by rewrite /fsubset fset0U. Qed.
 
-Lemma fsubset0 s : s `<=` fset0 = (s == fset0).
+Lemma fsubset0 s : (s `<=` fset0) = (s == fset0).
 Proof. by rewrite eqEfsize sizes0 andbT. Qed.
 
-Lemma fsubset1 x s : s `<=` fset1 x = (s == fset1 x) || (s == fset0).
+Lemma fsubset1 x s : (s `<=` fset1 x) = (s == fset1 x) || (s == fset0).
 Proof.
 rewrite eqEfsize /= -sizes_eq0 orbC andbC.
 by case: posnP => // /eqP; rewrite sizes_eq0 => /eqP ->; rewrite fsub0set.
@@ -780,12 +780,12 @@ Qed.
 Lemma fsetU_eq0 s1 s2 : (s1 `|` s2 == fset0) = (s1 == fset0) && (s2 == fset0).
 Proof. by rewrite -!fsubset0 fsubUset. Qed.
 
-Lemma fdisjointUl s1 s2 s3 : s1 `|` s2 `#` s3 = (s1 `#` s3) && (s2 `#` s3).
+Lemma fdisjointUl s1 s2 s3 : (s1 `|` s2 `#` s3) = (s1 `#` s3) && (s2 `#` s3).
 Proof.
 by rewrite /fdisjoint fsetIUl -fsubset0 fsubUset 2!fsubset0.
 Qed.
 
-Lemma fdisjointUr s1 s2 s3 : s1 `#` s2 `|` s3 = (s1 `#` s2) && (s1 `#` s3).
+Lemma fdisjointUr s1 s2 s3 : (s1 `#` s2 `|` s3) = (s1 `#` s2) && (s1 `#` s3).
 Proof.
 by rewrite /fdisjoint fsetIUr -fsubset0 fsubUset 2!fsubset0.
 Qed.
@@ -1121,7 +1121,7 @@ by apply: hinj _ _ hfx'; apply/fset1UP; auto.
 Qed.
 
 Lemma in_pimfset (f : T -> option S) (X : {fset T}) y :
-  y \in (pimfset f X) = (Some y \in f @` X).
+  (y \in pimfset f X) = (Some y \in f @` X).
 Proof.
 rewrite /pimfset in_fset mem_pmap.
 by apply/(sameP mapP)/(iffP imfsetP).
@@ -1159,7 +1159,7 @@ rewrite /fpowerset in_fset; apply/(sameP mapP)/(iffP idP).
 case=> m _ -> {s1}; apply/fsubsetP => x; rewrite in_fset; exact: mem_mask.
 Qed.
 
-Lemma fpowersetS s1 s2 : fpowerset s1 `<=` fpowerset s2 = (s1 `<=` s2).
+Lemma fpowersetS s1 s2 : (fpowerset s1 `<=` fpowerset s2) = (s1 `<=` s2).
 Proof.
 apply/(sameP fsubsetP)/(iffP idP).
 - move=> s1s2 s3; rewrite !fpowersetE => sub'; exact: fsubset_trans s1s2.
@@ -1332,7 +1332,7 @@ apply/(iffP fsubsetP).
 Qed.
 
 Lemma in_bigcup s x :
-  x \in \bigcup_(i <- s | P i) F i = has (fun i => P i && (x \in F i)) s.
+  (x \in \bigcup_(i <- s | P i) F i) = has (fun i => P i && (x \in F i)) s.
 Proof.
 elim: s=> [|y s IH] /=; first by rewrite big_nil.
 by rewrite big_cons; case: ifP; rewrite // in_fsetU IH.
